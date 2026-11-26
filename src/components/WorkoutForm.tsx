@@ -68,20 +68,20 @@ export default function WorkoutForm({ uid, workout, initialDate, onClose }: { ui
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/70 p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label={workout ? "Edit workout" : "Log workout"} className="w-full max-w-xl rounded-lg border border-line bg-card p-6">
+      <div role="dialog" aria-modal="true" aria-label={workout ? "Edit workout" : "Log workout"} className="w-full max-w-xl rounded-lg border border-line bg-card p-4 sm:p-6">
         <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-accent">{workout ? "Edit logged workout" : "Log new workout"}</p>
         <h2 className="mb-1 text-xl font-semibold">{workout ? "Edit workout" : "Log workout"}</h2>
         <p className="mb-5 text-xs text-muted">Today or any past date. Backdated runs appear on that day.</p>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="col-span-2"><Field label="Workout name *" error={errors.name}><input autoFocus className={input(!!errors.name)} value={f.name} onChange={set("name")} placeholder="Steady morning run" /></Field></div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2"><Field label="Workout name *" error={errors.name}><input autoFocus className={input(!!errors.name)} value={f.name} onChange={set("name")} placeholder="Steady morning run" /></Field></div>
           <Field label="Date *" error={errors.date}><input type="date" max={todayISO()} className={input(!!errors.date)} value={f.date} onChange={set("date")} /></Field>
           <Field label="Start time" hint="Optional"><input type="time" className={input(false)} value={f.startTime} onChange={set("startTime")} /></Field>
           <Field label="Run type *"><select className={input(false)} value={f.runType} onChange={set("runType")}>{RUN_TYPES.map((t) => <option key={t} value={t}>{RUN_TYPE_LABEL[t]}</option>)}</select></Field>
           <Field label="Distance (km) *" error={errors.distanceKm}><input inputMode="decimal" className={input(!!errors.distanceKm)} value={f.distance} onChange={set("distance")} placeholder="10.00" /></Field>
           <Field label="Moving time *" error={errors.durationSec} hint="Hours : minutes : seconds"><DurationInput value={f.duration} onChange={(v) => setF((prev) => ({ ...prev, duration: v }))} invalid={!!errors.durationSec} /></Field>
           <Field label="Average pace" hint="Calculated from distance and time"><div className={`${input(false)} font-mono`}>{pace} /km</div></Field>
-          <div className="col-span-2"><Field label="Notes" error={errors.notes}><textarea rows={3} className={input(!!errors.notes)} value={f.notes} onChange={set("notes")} /></Field></div>
+          <div className="sm:col-span-2"><Field label="Notes" error={errors.notes}><textarea rows={3} className={input(!!errors.notes)} value={f.notes} onChange={set("notes")} /></Field></div>
         </div>
 
         {saveError && (
